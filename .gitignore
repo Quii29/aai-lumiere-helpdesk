@@ -1,0 +1,25 @@
+# Environment variables (never commit real API keys)
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Test and linter caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS metadata
+.DS_Store
