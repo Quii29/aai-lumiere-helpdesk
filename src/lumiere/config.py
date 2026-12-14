@@ -2,10 +2,13 @@
 
 from dataclasses import dataclass
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_ENV_PATH = REPO_ROOT / ".env"
 DEFAULT_BASE_URL = "https://api-fit.hcmus.edu.vn/v1"
 DEFAULT_MODEL = "Qwen-27B"
 _PLACEHOLDER_API_KEY = "your_api_key_here"
@@ -22,7 +25,7 @@ class LLMSettings:
 
 def load_llm_settings(*, require_api_key: bool = True) -> LLMSettings:
     """Load LLM connection settings from `.env` and environment variables."""
-    load_dotenv()
+    load_dotenv(DEFAULT_ENV_PATH)
 
     base_url = os.getenv("OPENAI_BASE_URL", DEFAULT_BASE_URL).strip() or DEFAULT_BASE_URL
     model = os.getenv("OPENAI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
@@ -40,7 +43,7 @@ def load_llm_settings(*, require_api_key: bool = True) -> LLMSettings:
 def create_chat_model(
     *,
     temperature: float = 0.0,
-    max_tokens: int = 1024,
+    max_tokens: int = 2048,
     timeout: float = 60.0,
 ) -> ChatOpenAI:
     """Instantiate a configured `ChatOpenAI` client for Lumiere helpdesk."""

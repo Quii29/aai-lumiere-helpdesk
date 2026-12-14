@@ -79,6 +79,7 @@ def _normalize_phone(phone: str) -> str:
 def _normalize_color(color: str) -> str:
     """Map Vietnamese, English, and French color names to a canonical token."""
     normalized = _normalize_text(color)
+    normalized = re.sub(r"^(?:mau|color)\s+", "", normalized)
     return _COLOR_ALIASES.get(normalized, normalized)
 
 
@@ -102,7 +103,11 @@ def lookup_order(
     phone: str | None = None,
 ) -> dict[str, Any]:
     """Look up customer orders by `order_id` and/or `phone` from mock JSON data."""
-    cleaned_id = order_id.strip().upper() if order_id and order_id.strip() else None
+    cleaned_id = (
+        order_id.strip().lstrip("#").strip().upper()
+        if order_id and order_id.strip().lstrip("#").strip()
+        else None
+    )
     cleaned_phone = _normalize_phone(phone) if phone and phone.strip() else None
 
     if not cleaned_id and not cleaned_phone:
@@ -243,7 +248,8 @@ def check_inventory(
             ),
         }
 
-    target_size = size.strip().upper() if size and size.strip() else None
+    raw_size = re.sub(r"^size\s+", "", size.strip(), flags=re.IGNORECASE).strip() if size else ""
+    target_size = raw_size.upper() if raw_size else None
     target_color = _normalize_color(color) if color and color.strip() else None
 
     results: list[dict[str, Any]] = []

@@ -32,3 +32,17 @@ Dự án được xây dựng bằng **LangChain** kết hợp endpoint LLM tư�
    ```bash
    uv sync
    ```
+
+## Chạy thử & Kiểm thử
+
+- Chạy toàn bộ bộ test offline (không cần API key):
+
+  ```bash
+  uv run pytest -v
+  ```
+
+- Chạy 3 câu hỏi mẫu với LLM và lưu kết quả vào `runs/buoi1.txt`:
+
+  ```bash
+  uv run python scripts/run_samples.py
+  ```

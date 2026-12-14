@@ -114,3 +114,16 @@ def test_check_inventory_not_found_and_missing_query() -> None:
     missing = check_inventory.invoke({"query": "   "})
     assert missing["found"] is False
     assert missing["error"] == "missing_query"
+
+
+def test_tools_strip_common_prefixes_from_inputs() -> None:
+    order_res = lookup_order.invoke({"order_id": "#lum-1002"})
+    assert order_res["found"] is True
+    assert order_res["orders"][0]["order_id"] == "LUM-1002"
+
+    inv_res = check_inventory.invoke(
+        {"query": "Sneaker Lumière Blanc", "size": "size 41", "color": "màu trắng"}
+    )
+    assert inv_res["found"] is True
+    assert inv_res["products"][0]["in_stock"] is True
+    assert inv_res["products"][0]["matched_variants"][0]["size"] == "41"

@@ -257,3 +257,55 @@ def test_agent_validates_inputs() -> None:
         run_helpdesk_agent("   ")
     with pytest.raises(ValueError, match="budget"):
         run_helpdesk_agent("Hello", budget=0)
+
+
+def test_agent_handles_unclosed_think_or_empty_final_answer() -> None:
+    classifier = _FakeStructuredClassifier(
+        IntentClassification(intent="general_inquiry", reason="General question.")
+    )
+    agent_llm = _ScriptedAgentLLM(
+        [AIMessage(content="<think>Still thinking without closing tag")]
+    )
+
+    result = run_helpdesk_agent(
+        "Cửa hàng mở cửa mấy giờ?",
+        budget=4,
+        llm=agent_llm,  # type: ignore[arg-type]
+        classifier_llm=classifier,  # type: ignore[arg-type]
+    )
+
+    assert result.stop_reason == "completed"
+    assert result.final_answer
+    assert "<think>" not in result.final_answer
+
+
+def test_sample_runner_report_formatting() -> None:
+    import importlib.util
+    from pathlib import Path
+
+    script_path = Path(__file__).resolve().parents[1] / "scripts" / "run_samples.py"
+    spec = importlib.util.spec_from_file_location("run_samples", script_path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    sample_result = run_helpdesk_agent(
+        "Kiểm tra đơn LUM-1002",
+        budget=6,
+        llm=_ScriptedAgentLLM([AIMessage(content="Đơn LUM-1002 đang giao.")]),  # type: ignore[arg-type]
+        classifier_llm=_FakeStructuredClassifier(  # type: ignore[arg-type]
+            IntentClassification(
+                intent="order_tracking",
+                order_id="LUM-1002",
+                reason="Tracking order.",
+            )
+        ),
+    )
+
+    report = module.format_run_report([sample_result], model_name="Qwen-27B", budget=6)
+    assert len(module.SAMPLE_QUERIES) == 3
+    assert "LUMIÈRE HELPDESK AGENT" in report
+    assert "[CASE 1/1]" in report
+    assert '"intent": "order_tracking"' in report
+    assert "Stop Reason   : completed (1/6 steps)" in report
+    assert "Đơn LUM-1002 đang giao." in report

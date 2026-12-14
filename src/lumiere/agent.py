@@ -34,6 +34,11 @@ _BUDGET_HANDOFF_MESSAGE = (
     "Vui lòng để lại thông tin hoặc chờ nhân viên Lumière hỗ trợ trực tiếp."
 )
 
+_EMPTY_ANSWER_FALLBACK = (
+    "Xin lỗi quý khách, hệ thống chưa tạo được nội dung phản hồi phù hợp. "
+    "Vui lòng thử lại hoặc liên hệ nhân viên Lumière để được hỗ trợ trực tiếp."
+)
+
 
 class ToolCallTrace(BaseModel):
     """Structured log entry for a single tool invocation."""
@@ -65,8 +70,10 @@ class AgentRunResult(BaseModel):
 
 
 def _strip_reasoning_tags(text: str) -> str:
-    """Remove `<think>...</think>` blocks emitted by reasoning models."""
-    return re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+    """Remove `<think>...</think>` blocks (including unclosed tails) emitted by reasoning models."""
+    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL)
+    cleaned = re.sub(r"<think>.*$", "", cleaned, flags=re.DOTALL)
+    return cleaned.strip()
 
 
 def _coerce_content(content: Any) -> str:
@@ -163,11 +170,12 @@ def run_helpdesk_agent(
         raw_tool_calls = getattr(ai_message, "tool_calls", None) or []
 
         if not raw_tool_calls:
-            trace.append(StepTrace(step=step, assistant_content=assistant_text))
+            final_text = assistant_text or _EMPTY_ANSWER_FALLBACK
+            trace.append(StepTrace(step=step, assistant_content=final_text))
             return AgentRunResult(
                 user_query=cleaned_query,
                 classification=classification,
-                final_answer=assistant_text,
+                final_answer=final_text,
                 stop_reason="completed",
                 steps_used=step,
                 budget=budget,

@@ -66,8 +66,8 @@ class IntentClassification(BaseModel):
     def _normalize_order_id(cls, value: Any) -> str | None:
         if value is None:
             return None
-        cleaned = str(value).strip()
-        if cleaned.lower() in _NULL_LITERALS:
+        cleaned = str(value).strip().lstrip("#").strip()
+        if cleaned.lower() in _NULL_LITERALS or not cleaned:
             return None
         return cleaned.upper()
 

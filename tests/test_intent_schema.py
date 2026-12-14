@@ -40,7 +40,7 @@ class _FakeFallbackLLM:
 def test_intent_schema_normalizes_entities() -> None:
     record = IntentClassification(
         intent="order_tracking",
-        order_id="  lum-1002 ",
+        order_id="  #lum-1002 ",
         phone="0909-123 456",
         reason="  Customer asks for order shipping status.  ",
     )
@@ -90,7 +90,7 @@ def test_intent_schema_rejects_invalid_intent_and_extra_fields() -> None:
 
 
 def test_load_llm_settings_validation(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("lumiere.config.load_dotenv", lambda: False)
+    monkeypatch.setattr("lumiere.config.load_dotenv", lambda *_args, **_kwargs: False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
     monkeypatch.delenv("OPENAI_MODEL", raising=False)
