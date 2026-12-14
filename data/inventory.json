@@ -1,0 +1,73 @@
+[
+  {
+    "sku": "LUM-SHOE-01",
+    "name": "Sneaker Lumière Blanc",
+    "category": "footwear",
+    "price_vnd": 2450000,
+    "variants": [
+      {"size": "40", "color": "Trắng", "stock": 6},
+      {"size": "41", "color": "Trắng", "stock": 4},
+      {"size": "42", "color": "Trắng", "stock": 0},
+      {"size": "43", "color": "Trắng", "stock": 2},
+      {"size": "42", "color": "Trắng ngà", "stock": 3}
+    ]
+  },
+  {
+    "sku": "LUM-SHOE-02",
+    "name": "Loafer Lumière Noir",
+    "category": "footwear",
+    "price_vnd": 2790000,
+    "variants": [
+      {"size": "40", "color": "Đen", "stock": 3},
+      {"size": "41", "color": "Đen", "stock": 0},
+      {"size": "42", "color": "Đen", "stock": 5},
+      {"size": "41", "color": "Nâu", "stock": 2}
+    ]
+  },
+  {
+    "sku": "LUM-TOP-01",
+    "name": "Áo sơ mi Linen Crème",
+    "category": "tops",
+    "price_vnd": 890000,
+    "variants": [
+      {"size": "S", "color": "Kem", "stock": 4},
+      {"size": "M", "color": "Kem", "stock": 8},
+      {"size": "L", "color": "Kem", "stock": 1},
+      {"size": "M", "color": "Trắng", "stock": 0}
+    ]
+  },
+  {
+    "sku": "LUM-TOP-02",
+    "name": "Áo thun Coton Ivoire",
+    "category": "tops",
+    "price_vnd": 690000,
+    "variants": [
+      {"size": "S", "color": "Trắng ngà", "stock": 10},
+      {"size": "M", "color": "Trắng ngà", "stock": 5},
+      {"size": "L", "color": "Đen", "stock": 0}
+    ]
+  },
+  {
+    "sku": "LUM-JKT-01",
+    "name": "Áo khoác Blazer Gris",
+    "category": "outerwear",
+    "price_vnd": 2650000,
+    "variants": [
+      {"size": "S", "color": "Xám", "stock": 2},
+      {"size": "M", "color": "Xám", "stock": 3},
+      {"size": "L", "color": "Than", "stock": 1}
+    ]
+  },
+  {
+    "sku": "LUM-BTM-01",
+    "name": "Quần tây Tailored Marine",
+    "category": "bottoms",
+    "price_vnd": 1490000,
+    "variants": [
+      {"size": "30", "color": "Xanh navy", "stock": 4},
+      {"size": "31", "color": "Xanh navy", "stock": 0},
+      {"size": "32", "color": "Xanh navy", "stock": 6},
+      {"size": "32", "color": "Đen", "stock": 2}
+    ]
+  }
+]

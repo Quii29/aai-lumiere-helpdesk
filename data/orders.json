@@ -1,0 +1,123 @@
+[
+  {
+    "order_id": "LUM-1001",
+    "customer_name": "Nguyễn Minh Anh",
+    "phone": "0901234567",
+    "status": "delivered",
+    "carrier": "Giao Hàng Tiết Kiệm",
+    "estimated_delivery": "2026-12-10",
+    "updated_at": "2026-12-10T14:20:00+07:00",
+    "total_vnd": 2450000,
+    "items": [
+      {
+        "sku": "LUM-SHOE-01",
+        "name": "Sneaker Lumière Blanc",
+        "size": "40",
+        "color": "Trắng",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "order_id": "LUM-1002",
+    "customer_name": "Trần Quốc Bảo",
+    "phone": "0909123456",
+    "status": "shipping",
+    "carrier": "Giao Hàng Nhanh",
+    "estimated_delivery": "2026-12-15",
+    "updated_at": "2026-12-14T08:15:00+07:00",
+    "total_vnd": 3340000,
+    "items": [
+      {
+        "sku": "LUM-SHOE-01",
+        "name": "Sneaker Lumière Blanc",
+        "size": "41",
+        "color": "Trắng",
+        "quantity": 1
+      },
+      {
+        "sku": "LUM-TOP-01",
+        "name": "Áo sơ mi Linen Crème",
+        "size": "L",
+        "color": "Kem",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "order_id": "LUM-1003",
+    "customer_name": "Lê Thảo Vy",
+    "phone": "0912345678",
+    "status": "processing",
+    "carrier": "Viettel Post",
+    "estimated_delivery": "2026-12-17",
+    "updated_at": "2026-12-13T19:30:00+07:00",
+    "total_vnd": 2650000,
+    "items": [
+      {
+        "sku": "LUM-JKT-01",
+        "name": "Áo khoác Blazer Gris",
+        "size": "M",
+        "color": "Xám",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "order_id": "LUM-1004",
+    "customer_name": "Trần Quốc Bảo",
+    "phone": "0909123456",
+    "status": "delivered",
+    "carrier": "Giao Hàng Nhanh",
+    "estimated_delivery": "2026-12-05",
+    "updated_at": "2026-12-05T16:40:00+07:00",
+    "total_vnd": 2790000,
+    "items": [
+      {
+        "sku": "LUM-SHOE-02",
+        "name": "Loafer Lumière Noir",
+        "size": "42",
+        "color": "Đen",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "order_id": "LUM-1005",
+    "customer_name": "Phạm Hoàng Nam",
+    "phone": "0987654321",
+    "status": "cancelled",
+    "carrier": null,
+    "estimated_delivery": null,
+    "updated_at": "2026-12-11T10:05:00+07:00",
+    "total_vnd": 1490000,
+    "items": [
+      {
+        "sku": "LUM-BTM-01",
+        "name": "Quần tây Tailored Marine",
+        "size": "32",
+        "color": "Xanh navy",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "order_id": "LUM-1006",
+    "customer_name": "Võ Ngọc Hân",
+    "phone": "0933445566",
+    "status": "shipping",
+    "carrier": "J&T Express",
+    "estimated_delivery": "2026-12-16",
+    "updated_at": "2026-12-14T07:50:00+07:00",
+    "total_vnd": 1380000,
+    "items": [
+      {
+        "sku": "LUM-TOP-02",
+        "name": "Áo thun Coton Ivoire",
+        "size": "S",
+        "color": "Trắng ngà",
+        "quantity": 2
+      }
+    ]
+  }
+]
